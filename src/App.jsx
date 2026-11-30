@@ -38,19 +38,12 @@ function App() {
         <Route index element={<MenuPage />} />
         <Route path="menu/:id" element={<MenuDetailPage />} />
         <Route path="cart" element={<CartPage user={user} />} />
-        <Route
-          path="login"
-          element={<LoginPage user={user} checking={checking} />}
-        />
+        <Route path="login" element={<LoginPage user={user} checking={checking} />} />
         <Route element={<PrivateRoute user={user} checking={checking} />}>
           <Route
             path="orders"
             element={
-              <Suspense
-                fallback={
-                  <p className="text-stone-500">주문 내역을 여는 중…</p>
-                }
-              >
+              <Suspense fallback={<p className="text-stone-500">주문 내역을 여는 중…</p>}>
                 <OrdersPage user={user} />
               </Suspense>
             }
