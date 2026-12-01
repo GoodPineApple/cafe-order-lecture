@@ -6,8 +6,7 @@ export const metadata = {
     default: "오즈 카페",
     template: "%s | 오즈 카페",
   },
-  description:
-    "매일 아침 8시에 문을 여는 동네 카페 — 커피 · 음료 · 디저트를 앱으로 주문합니다.",
+  description: "매일 아침 8시에 문을 여는 동네 카페 — 커피 · 음료 · 디저트를 앱으로 주문합니다.",
 };
 
 export default function RootLayout({ children }) {
