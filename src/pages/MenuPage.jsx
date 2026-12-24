@@ -5,7 +5,8 @@ import { categories } from "../data/categories.js";
 import { useCartStore } from "../stores/cartStore.ts";
 
 // 분류 단추 — 고른 것과 아닌 것의 클래스를 통째로 적어 둡니다
-const chipOn = "rounded-full bg-amber-700 px-4 py-1.5 text-sm font-bold text-white";
+const chipOn =
+  "rounded-full bg-amber-700 px-4 py-1.5 text-sm font-bold text-white";
 const chipOff =
   "rounded-full bg-white px-4 py-1.5 text-sm text-stone-600 ring-1 ring-stone-300 hover:bg-stone-100";
 // 찾기 칸 — focus:는 칸을 골랐을 때
@@ -16,7 +17,7 @@ const inputClass =
 // 메뉴(/) — 메뉴 데이터는 API 서버에서 받아 옵니다(MySQL의 menus 표)
 function MenuPage() {
   // 메뉴 목록의 주소 — 문서(/docs)의 menus 묶음
-  const { data: menus, error, loading } = useFetch("TODO 7");
+  const { data: menus, error, loading } = useFetch("/menus");
   const [category, setCategory] = useState("전체");
   const [keyword, setKeyword] = useState("");
   const addToCart = useCartStore((state) => state.addToCart);
@@ -26,7 +27,8 @@ function MenuPage() {
 
   const visibleMenus = (menus || []).filter(
     (menu) =>
-      (category === "전체" || menu.category === category) && menu.name.includes(keyword),
+      (category === "전체" || menu.category === category) &&
+      menu.name.includes(keyword),
   );
 
   return (
@@ -51,8 +53,14 @@ function MenuPage() {
         placeholder="메뉴 이름으로 찾기"
       />
       {loading && <p className="text-stone-500">메뉴를 불러오는 중…</p>}
-      {error && <p className="text-sm text-red-600">불러오지 못했습니다 — {error.message}</p>}
-      {menus && visibleMenus.length === 0 && <p className="text-stone-500">찾는 메뉴가 없어요</p>}
+      {error && (
+        <p className="text-sm text-red-600">
+          불러오지 못했습니다 — {error.message}
+        </p>
+      )}
+      {menus && visibleMenus.length === 0 && (
+        <p className="text-stone-500">찾는 메뉴가 없어요</p>
+      )}
       {/* 좁은 화면 한 칸 → 640px 이상 두 칸 → 1024px 이상 세 칸 */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {visibleMenus.map((menu) => (

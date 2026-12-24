@@ -16,8 +16,10 @@ function OrdersPage() {
   function cancelOrder(order) {
     setMessage(""); // 앞에서 실패한 글을 지움
     // 주문 취소의 메서드 — 문서(/docs)의 orders 묶음
-    request(`/orders/${order.id}`, { method: "TODO 10" })
-      .then(() => setOrders((prev) => prev.filter((item) => item.id !== order.id)))
+    request(`/orders/${order.id}`, { method: "DELETE" })
+      .then(() =>
+        setOrders((prev) => prev.filter((item) => item.id !== order.id)),
+      )
       .catch((error) => setMessage(error.message));
   }
 
@@ -34,9 +36,13 @@ function OrdersPage() {
       ) : (
         <ul className="divide-y divide-stone-200 rounded-2xl bg-white ring-1 ring-stone-200">
           {orders.map((order) => (
-            <li key={order.id} className="flex items-center justify-between gap-3 px-5 py-3">
+            <li
+              key={order.id}
+              className="flex items-center justify-between gap-3 px-5 py-3"
+            >
               <span>
-                {order.id}번 — {order.OrderItems.map((item) => item.Menu.name).join(", ")} —{" "}
+                {order.id}번 —{" "}
+                {order.OrderItems.map((item) => item.Menu.name).join(", ")} —{" "}
                 {order.total}원
               </span>
               <Button variant="outline" onClick={() => cancelOrder(order)}>

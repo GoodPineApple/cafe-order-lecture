@@ -1,5 +1,5 @@
 {
-  "openapi": "TODO 3",
+  "openapi": "3.1.2",
   "info": {
     "title": "오즈 카페 API",
     "version": "1.0.0",
@@ -26,7 +26,8 @@
         "summary": "메뉴 목록 — ?max=4500이면 4500원 이하만",
         "parameters": [
           {
-            "name": "max", "in": "query",
+            "name": "max",
+            "in": "query",
             "schema": { "type": "integer" }
           }
         ],
@@ -35,7 +36,7 @@
         }
       }
     },
-    "/menus/TODO 4": {
+    "/menus/{id}": {
       "parameters": [{ "$ref": "#/components/parameters/Id" }],
       "get": {
         "tags": ["menus"],
@@ -109,7 +110,7 @@
           }
         },
         "responses": {
-          "TODO 5": { "description": "{ data: 만든 주문 }" },
+          "201": { "description": "{ data: 만든 주문 }" },
           "400": { "$ref": "#/components/responses/Error" },
           "401": { "$ref": "#/components/responses/Error" }
         }
@@ -190,13 +191,15 @@
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",
-        "scheme": "TODO 6",
+        "scheme": "bearer",
         "bearerFormat": "JWT"
       }
     },
     "parameters": {
       "Id": {
-        "name": "id", "in": "path", "required": true,
+        "name": "id",
+        "in": "path",
+        "required": true,
         "schema": { "type": "integer" }
       }
     },
