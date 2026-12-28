@@ -10,7 +10,10 @@ function PriceForm({ menu, onSaved }) {
   function handleSubmit(e) {
     e.preventDefault();
     // 메뉴 값 고치기의 메서드와 본문의 칸 이름 — 문서(/docs)의 menus 묶음
-    request(`/menus/${menu.id}`, { method: "TODO 7", body: { "TODO 8": Number(price) } })
+    request(`/menus/${menu.id}`, {
+      method: "PATCH",
+      body: { price: Number(price) },
+    })
       .then((saved) => {
         setMessage(`${saved.price}원으로 고쳤어요`);
         onSaved();
@@ -19,7 +22,10 @@ function PriceForm({ menu, onSaved }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mt-6 border-t border-stone-200 pt-4">
+    <form
+      onSubmit={handleSubmit}
+      className="mt-6 border-t border-stone-200 pt-4"
+    >
       <label className="flex items-center gap-2 text-sm text-stone-600">
         새 값
         <input
