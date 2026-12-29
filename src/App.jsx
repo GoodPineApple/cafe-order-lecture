@@ -34,7 +34,7 @@ function App() {
   // 로그아웃 — 서버의 세션(Redis)을 지우고, 브라우저에 둔 토큰도 지웁니다
   function handleLogout() {
     // 로그아웃의 주소 — 문서(/docs)의 auth 묶음
-    request("TODO 7", { method: "POST" })
+    request("/auth/logout", { method: "POST" })
       .catch((error) => console.error(error.message)) // 이미 끝난 세션이어도 아래는 그대로
       .finally(() => {
         removeToken();
@@ -50,13 +50,19 @@ function App() {
         <Route path="cart" element={<CartPage user={user} />} />
         <Route
           path="login"
-          element={<LoginPage user={user} checking={checking} onLogin={setUser} />}
+          element={
+            <LoginPage user={user} checking={checking} onLogin={setUser} />
+          }
         />
         <Route element={<PrivateRoute user={user} checking={checking} />}>
           <Route
             path="orders"
             element={
-              <Suspense fallback={<p className="text-stone-500">주문 내역을 여는 중…</p>}>
+              <Suspense
+                fallback={
+                  <p className="text-stone-500">주문 내역을 여는 중…</p>
+                }
+              >
                 <OrdersPage />
               </Suspense>
             }
